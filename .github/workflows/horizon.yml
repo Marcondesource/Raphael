@@ -39,12 +39,15 @@ jobs:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
         run: |
           if [ -n "${GITLAB_TOKEN:-}" ]; then
-            git clone --branch "$GITLAB_BRANCH" "https://oauth2:${GITLAB_TOKEN}@gitlab.com/MatrixhKa/Horizon-Android.git" .
+            git clone --depth 1 --branch "$GITLAB_BRANCH" "https://oauth2:${GITLAB_TOKEN}@gitlab.com/MatrixhKa/Horizon-Android.git" .
           else
-            git clone --branch "$GITLAB_BRANCH" "$GITLAB_REPOSITORY" .
+            git clone --depth 1 --branch "$GITLAB_BRANCH" "$GITLAB_REPOSITORY" .
           fi
       - run: git diff --check
-      - run: python3 tools/check_public_tree.py --history
+      # The external clone is built, not published. Its old history may still
+      # contain original files that were later removed, so check the tree that
+      # is actually built; the source repository's own CI enforces history.
+      - run: python3 tools/check_public_tree.py
       - run: python3 -m unittest discover -s tests -p 'test_android*.py'
       - run: python3 tools/test_android_diagnostics.py
       - run: python3 tools/test_android_performance.py
