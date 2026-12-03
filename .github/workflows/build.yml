@@ -8,10 +8,9 @@ on:
         required: true
         type: choice
         options:
-          - Ayanami-rc2
-          - Ayanami-rc2-kona-2
-          - staging
-        default: staging
+          - 13.0
+          - 13.0-ksu
+        default: 13.0
 
 permissions:
   contents: write
@@ -21,8 +20,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KERNEL_REPO: https://gitlab.com/MatrixhKa/android_kernel_motorola_sm6225
-  ANYKERNEL_REPO: https://gitlab.com/MatrixhKa/AnyKernel3.git
+  KERNEL_REPO: https://github.com/Marcondesource/kernel_xiaomi_raphael.git
+  ANYKERNEL_REPO: https://github.com/Marcondesource/AnyKernel3.git
   CLANG_URL: https://github.com/Neutron-Toolchains/clang-build-catalogue/releases/download/30072026/neutron-clang-30072026.tar.zst
 
 jobs:
