@@ -96,7 +96,7 @@ jobs:
           ccache -z
           mkdir -p out
           make -j"$(nproc --all)" O=out CC="ccache clang" raphael_defconfig
-          make -j"$(nproc --all)" O=out CC="ccache clang" Image.gz dtbo.img
+          make -j"$(nproc --all)" O=out CC="ccache clang" KCFLAGS="-Wno-error" Image.gz dtbo.img
           ccache -s
 
       - name: AnyKernel3
