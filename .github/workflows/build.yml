@@ -95,8 +95,7 @@ jobs:
 
           ccache -z
           mkdir -p out
-          make -j"$(nproc --all)" O=out CC="ccache clang" \
-            vendor/sm8150-perf_defconfig vendor/xiaomi/sm8150-common.config vendor/xiaomi/raphael.config
+          make -j"$(nproc --all)" O=out CC="ccache clang" raphael_defconfig
           make -j"$(nproc --all)" O=out CC="ccache clang" Image.gz dtbo.img
           ccache -s
 
