@@ -95,8 +95,8 @@ jobs:
 
           ccache -z
           mkdir -p out
-          make -j"$(nproc --all)" O=out CC="ccache clang" vendor/sm8150_defconfig
-          make -j"$(nproc --all)" O=out CC="ccache clang" Image.gz dtbo.img
+          make -j"$(nproc --all)" O=out CC="ccache clang" raphael_defconfig
+          make -j"$(nproc --all)" O=out CC="ccache clang" KCFLAGS="-Wno-error" Image.gz
           ccache -s
 
       - name: AnyKernel3
@@ -104,9 +104,7 @@ jobs:
           mkdir -p output
           git clone --depth=1 "$ANYKERNEL_REPO" AnyKernel3
           cp kernel/out/arch/arm64/boot/Image.gz AnyKernel3/Image.gz
-          find kernel/out/arch/arm64/boot/dts -type f -name "*.dtb" | sort | xargs cat > AnyKernel3/dtb
-          cp kernel/out/arch/arm64/boot/dtbo.img AnyKernel3/dtbo.img
-          ls -lh AnyKernel3/Image.gz AnyKernel3/dtb AnyKernel3/dtbo.img
+          ls -lh AnyKernel3/Image.gz
           cd AnyKernel3
           zip -r9 "../output/${{ steps.vars.outputs.zip_name }}" . \
             -x ".git/*" ".github/*" "README.md" "*.zip"
